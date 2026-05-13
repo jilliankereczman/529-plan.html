@@ -18,49 +18,53 @@
 </style>
 </head>
 <body>
-
 <div style="max-width: 800px; margin: 0 auto;">
 
   <div style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-bottom: 1.5rem;">
     <div class="stat-card">
       <p class="section-label">annual contribution</p>
       <p class="big-num" id="annual-out">$1,200</p>
-      <p style="font-size: 12px; color: #888; margin-top: 4px;">$100/mo</p>
+      <p style="font-size: 12px; color: #999; margin-top: 4px;">$100/mo</p>
     </div>
     <div class="stat-card">
-      <p class="section-label">years saving</p>
+      <p class="section-label">years until college</p>
       <p class="big-num" id="years-out">18 yrs</p>
-      <p style="font-size: 12px; color: #888; margin-top: 4px;">birth to college</p>
+      <p style="font-size: 12px; color: #999; margin-top: 4px;">until college</p>
     </div>
     <div style="background: #003B56; border-radius: 8px; padding: 1rem;">
       <p class="section-label" style="color: #BF912F;">projected balance</p>
       <p class="big-num" style="color: #fff;" id="total-out">$38,735</p>
-      <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px;">at 6% avg growth</p>
+      <p style="font-size: 12px; color: rgba(255,255,255,0.6); margin-top: 4px;">at college time</p>
     </div>
   </div>
 
   <div style="display: grid; gap: 16px; margin-bottom: 1.5rem;">
     <div style="display: flex; align-items: center; gap: 12px;">
-      <label style="min-width: 150px;">Monthly contribution</label>
-      <input type="range" min="25" max="500" step="25" value="100" id="monthly-slider" style="flex: 1;" oninput="update()">
-      <span style="font-size: 13px; font-weight: 500; min-width: 48px; text-align: right;" id="monthly-label">$100</span>
+      <label style="min-width: 160px;">Current balance</label>
+      <input type="range" min="0" max="150000" step="1000" value="0" id="balance-slider" style="flex: 1;" oninput="update()">
+      <span style="font-size: 13px; font-weight: 500; min-width: 80px; text-align: right;" id="balance-label">$0</span>
     </div>
     <div style="display: flex; align-items: center; gap: 12px;">
-      <label style="min-width: 150px;">Years saving</label>
-      <input type="range" min="1" max="25" step="1" value="18" id="years-slider" style="flex: 1;" oninput="update()">
-      <span style="font-size: 13px; font-weight: 500; min-width: 48px; text-align: right;" id="years-label">18 yrs</span>
+      <label style="min-width: 160px;">Monthly contribution</label>
+      <input type="range" min="0" max="500" step="25" value="100" id="monthly-slider" style="flex: 1;" oninput="update()">
+      <span style="font-size: 13px; font-weight: 500; min-width: 80px; text-align: right;" id="monthly-label">$100</span>
     </div>
     <div style="display: flex; align-items: center; gap: 12px;">
-      <label style="min-width: 150px;">Annual return</label>
+      <label style="min-width: 160px;">Years until college</label>
+      <input type="range" min="1" max="18" step="1" value="18" id="years-slider" style="flex: 1;" oninput="update()">
+      <span style="font-size: 13px; font-weight: 500; min-width: 80px; text-align: right;" id="years-label">18 yrs</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <label style="min-width: 160px;">Annual return</label>
       <input type="range" min="2" max="10" step="0.5" value="6" id="rate-slider" style="flex: 1;" oninput="update()">
-      <span style="font-size: 13px; font-weight: 500; min-width: 48px; text-align: right;" id="rate-label">6%</span>
+      <span style="font-size: 13px; font-weight: 500; min-width: 80px; text-align: right;" id="rate-label">6%</span>
     </div>
   </div>
 
   <div style="margin-bottom: 1.5rem;">
     <div style="display: flex; gap: 16px; margin-bottom: 10px; font-size: 12px; color: #555;">
-      <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #003B56; display:inline-block;"></span>Your contributions</span>
-      <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #BF912F; display:inline-block;"></span>Tax-free growth</span>
+      <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #003B56; display:inline-block;"></span>Current balance growth</span>
+      <span style="display: flex; align-items: center; gap: 4px;"><span style="width: 10px; height: 10px; border-radius: 2px; background: #BF912F; display:inline-block;"></span>New contributions + growth</span>
     </div>
     <div style="position: relative; width: 100%; height: 240px;">
       <canvas id="growthChart"></canvas>
@@ -72,19 +76,19 @@
   <p style="font-size: 14px; font-weight: 500; margin-bottom: 12px;">What can 529 funds be used for?</p>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 1.5rem;">
     <div style="background: #f5f5f5; border-radius: 8px; padding: 12px;">
-      <p style="font-size: 13px; font-weight: 500; margin-bottom: 2px;">🎓 College & university</p>
+      <p style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">🎓 College & university</p>
       <p style="font-size: 12px; color: #666;">Tuition, room & board, books</p>
     </div>
     <div style="background: #f5f5f5; border-radius: 8px; padding: 12px;">
-      <p style="font-size: 13px; font-weight: 500; margin-bottom: 2px;">🔧 Trade & vocational</p>
+      <p style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">🔧 Trade & vocational</p>
       <p style="font-size: 12px; color: #666;">Eligible trade schools & programs</p>
     </div>
     <div style="background: #f5f5f5; border-radius: 8px; padding: 12px;">
-      <p style="font-size: 13px; font-weight: 500; margin-bottom: 2px;">🏫 K-12 tuition</p>
+      <p style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">🏫 K-12 tuition</p>
       <p style="font-size: 12px; color: #666;">Up to $10,000/year</p>
     </div>
     <div style="background: #f5f5f5; border-radius: 8px; padding: 12px;">
-      <p style="font-size: 13px; font-weight: 500; margin-bottom: 2px;">💳 Student loans</p>
+      <p style="font-size: 13px; font-weight: 500; margin-bottom: 4px;">💳 Student loans</p>
       <p style="font-size: 12px; color: #666;">Up to $10,000 lifetime</p>
     </div>
   </div>
@@ -97,39 +101,43 @@
 
 <script>
 let chart;
-function calcGrowth(monthly, years, rate) {
+
+function calcFV(principal, monthly, years, rate) {
   const r = rate / 100 / 12;
   const n = years * 12;
-  const fv = monthly * ((Math.pow(1 + r, n) - 1) / r);
-  const contributed = monthly * n;
-  return { fv: Math.round(fv), contributed: Math.round(contributed), gains: Math.round(fv - contributed) };
+  const existingGrowth = principal * Math.pow(1 + r, n);
+  const newContribFV = monthly > 0 ? monthly * ((Math.pow(1 + r, n) - 1) / r) : 0;
+  return { existingGrowth: Math.round(existingGrowth), newContribFV: Math.round(newContribFV) };
 }
-function buildChartData(monthly, years, rate) {
-  const labels = [], contribData = [], gainsData = [];
-  for (let y = 1; y <= years; y++) {
-    labels.push('Yr ' + y);
-    const d = calcGrowth(monthly, y, rate);
-    contribData.push(d.contributed);
-    gainsData.push(d.gains);
-  }
-  return { labels, contribData, gainsData };
-}
+
 function update() {
+  const balance = parseInt(document.getElementById('balance-slider').value);
   const monthly = parseInt(document.getElementById('monthly-slider').value);
   const years = parseInt(document.getElementById('years-slider').value);
   const rate = parseFloat(document.getElementById('rate-slider').value);
+
+  document.getElementById('balance-label').textContent = '$' + balance.toLocaleString();
   document.getElementById('monthly-label').textContent = '$' + monthly;
   document.getElementById('years-label').textContent = years + ' yrs';
   document.getElementById('rate-label').textContent = rate.toFixed(1) + '%';
-  const { fv } = calcGrowth(monthly, years, rate);
   document.getElementById('annual-out').textContent = '$' + (monthly * 12).toLocaleString();
   document.getElementById('years-out').textContent = years + ' yrs';
-  document.getElementById('total-out').textContent = '$' + fv.toLocaleString();
-  const { labels, contribData, gainsData } = buildChartData(monthly, years, rate);
+
+  const { existingGrowth, newContribFV } = calcFV(balance, monthly, years, rate);
+  document.getElementById('total-out').textContent = '$' + (existingGrowth + newContribFV).toLocaleString();
+
+  const labels = [], existingData = [], newData = [];
+  for (let y = 1; y <= years; y++) {
+    labels.push('Yr ' + y);
+    const d = calcFV(balance, monthly, y, rate);
+    existingData.push(d.existingGrowth);
+    newData.push(d.newContribFV);
+  }
+
   if (chart) {
     chart.data.labels = labels;
-    chart.data.datasets[0].data = contribData;
-    chart.data.datasets[1].data = gainsData;
+    chart.data.datasets[0].data = existingData;
+    chart.data.datasets[1].data = newData;
     chart.update();
   } else {
     chart = new Chart(document.getElementById('growthChart'), {
@@ -137,8 +145,8 @@ function update() {
       data: {
         labels,
         datasets: [
-          { label: 'Contributions', data: contribData, backgroundColor: '#003B56', stack: 'a' },
-          { label: 'Tax-free growth', data: gainsData, backgroundColor: '#BF912F', stack: 'a' }
+          { label: 'Current balance growth', data: existingData, backgroundColor: '#003B56', stack: 'a' },
+          { label: 'New contributions + growth', data: newData, backgroundColor: '#BF912F', stack: 'a' }
         ]
       },
       options: {
@@ -153,6 +161,7 @@ function update() {
     });
   }
 }
+
 update();
 </script>
 </body>
